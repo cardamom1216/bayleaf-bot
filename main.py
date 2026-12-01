@@ -94,18 +94,27 @@ async def on_raw_reaction_remove(payload):
     #removal of roles
     await member.remove_roles(to_remove)
 
+def command_cutter(text):
+    return text.strip()
+
+@bayleaf.command()
+async def echo(ctx, *, text:str):
+    await ctx.send(command_cutter(text))
+    
+@bayleaf.command()
+async def shout(ctx, *, text:str):
+    formatted = command_cutter(text).upper()
+    await ctx.send(f"‼️🗣️ {formatted} 🗣️‼️")
 
 @bayleaf.command() #creates a poll
-async def yesno(ctx):
+async def yesno(ctx, *, text:str):
     
     #the question would be contained in the message content
-    question = ctx.message
+    question = command_cutter(text)
 
-    msg = await ctx.send((f"{question}? \n ✅ hell yea \n \n ❎ fuck no"))
+    msg = await ctx.send((f"{question}? \n ✅ hell yea \n ❎ fuck no"))
     await msg.add_reaction("👍")
     await msg.add_reaction("👎")
-    
-
 
 #@bayleaf.event
 #async def welcome(payload):
