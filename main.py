@@ -1,3 +1,4 @@
+from __future__ import annotations
 import discord
 import os
 from discord.ext import commands
@@ -34,14 +35,18 @@ async def color(ctx):
     
     #getting the color message id
     global color_message_id
-    lines = []
     
-    #appending a string message to send
+    embed = discord.Embed(
+        title = "pick your color :3",
+        description= "reacting gives you a color...",
+        color = discord.Color.blurple(),
+    )
+
     for emoji, role_id in color_dict.items():
         role = ctx.guild.get_role(role_id)
-        lines.append(f"{emoji} - {role.name if role else 'role dne'}")
+        embed.add_field(name = f"{emoji} - {role.name if role else 'role dne'}", value = "", inline = False)
         
-    msg = await ctx.send("pick a color :3 \n" + "\n".join(lines))
+    msg = await ctx.send(embed=embed)
     for emoji in color_dict:
         await msg.add_reaction(emoji)
     
@@ -96,6 +101,9 @@ async def on_raw_reaction_remove(payload):
 
 def command_cutter(text):
     return text.strip()
+   
+def is_null_or_whitespace(s: str | None) -> bool:
+    return not s or not s.strip()
 
 @bayleaf.command()
 async def echo(ctx, *, text:str):
@@ -106,13 +114,26 @@ async def shout(ctx, *, text:str):
     formatted = command_cutter(text).upper()
     await ctx.send(f"‼️🗣️ {formatted} 🗣️‼️")
 
+#@bayleaf.command()
+#async def keep()
+
 @bayleaf.command() #creates a poll
-async def yesno(ctx, *, text:str):
+async def yesno(ctx, *, text = None):
     
     #the question would be contained in the message content
-    question = command_cutter(text)
+    if is_null_or_whitespace(text):
+            await ctx.send("try asking a question next time.")    
+            return
 
-    msg = await ctx.send((f"{question}? \n ✅ hell yea \n ❎ fuck no"))
+    embed = discord.Embed(
+        title = f"¿ {text} ?",
+        color = discord.Color.dark_magenta(),
+    )
+    
+    embed.add_field(name = "✅ hell yeah", value = "", inline = False)
+    embed.add_field(name = "❎ fuck no", value = "", inline = False)
+    
+    msg = await ctx.send(embed=embed)
     await msg.add_reaction("👍")
     await msg.add_reaction("👎")
 
