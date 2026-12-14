@@ -3,38 +3,17 @@ import discord
 import os
 from discord.ext import commands
 from dotenv import load_dotenv
+import config
 
 intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
 
-bayleaf = commands.Bot(command_prefix="?", intents=intents)
-
-color_dict = {
-    "🟥": 1576044011377000580,
-    "🟦": 1576044429268226088,
-    "🟪": 1576044508595093594,
-    "🟩": 1576044555952726016,
-    "🟧": 1576044627763662848,
-    "🟨": 1576044704221626530,
-}
-
-# GARY ROLE IDS [TEMP]
-# red 1574628396829380772
-# blue 1574628141824213083
-# purpl 1574628173264719932
-# green 1574628028833865728
-# orang 1574628249177165946
-# yello 1574628207376867470
-
-color_message_id = 0
+bayleaf = commands.Bot(command_prefix= config.PREFIX, intents=intents)
 
 @bayleaf.command() # when calling ?color 
 @commands.has_permissions(manage_roles=True)
 async def color(ctx):
-    
-    #getting the color message id
-    global color_message_id
     
     embed = discord.Embed(
         title = "pick your color :3",
@@ -42,23 +21,23 @@ async def color(ctx):
         color = discord.Color.blurple(),
     )
 
-    for emoji, role_id in color_dict.items():
+    for emoji, role_id in config.color_dict.items():
         role = ctx.guild.get_role(role_id)
         embed.add_field(name = f"{emoji} - {role.name if role else 'role dne'}", value = "", inline = False)
         
     msg = await ctx.send(embed=embed)
-    for emoji in color_dict:
+    for emoji in config.color_dict:
         await msg.add_reaction(emoji)
     
-    color_message_id = msg.id
+    config.color_message_id = msg.id
     print(f"Color message ID: {msg.id}")
 
 @bayleaf.event
 async def on_raw_reaction_add(payload):
-    if payload.message_id != color_message_id or payload.user_id == bayleaf.user.id:
+    if payload.message_id != config.color_message_id or payload.user_id == bayleaf.user.id:
         return
     
-    role_id = color_dict.get(str(payload.emoji))
+    role_id = config.color_dict.get(str(payload.emoji))
     if role_id is None:
         return
     
@@ -67,26 +46,26 @@ async def on_raw_reaction_add(payload):
     new_role = guild.get_role(role_id)
     
     #strips any old roles - one color at a time
-    old = [r for r in member.roles if r.id in color_dict.values() and r.id != role_id]
+    old = [r for r in member.roles if r.id in config.color_dict.values() and r.id != role_id]
     if old:
         await member.remove_roles(*old)
     await member.add_roles(new_role)
     
     channel = bayleaf.get_channel(payload.channel_id) #gets channel info
     message = await channel.fetch_message(payload.message_id) 
-    for emoji in color_dict: 
+    for emoji in config.color_dict: 
         if emoji != str(payload.emoji):
             await message.remove_reaction(emoji, member)
-            
+        
 
 @bayleaf.event
 async def on_raw_reaction_remove(payload):
     
     #ignoring other reactions
-    if payload.message_id != color_message_id:
+    if payload.message_id != config.color_message_id:
         return
         
-    role_id = color_dict.get(str(payload.emoji))
+    role_id = config.color_dict.get(str(payload.emoji))
     #null case
     if role_id is None: 
         return 
