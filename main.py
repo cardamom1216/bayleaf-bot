@@ -4,6 +4,7 @@ import os
 from discord.ext import commands
 from dotenv import load_dotenv
 import config
+import recipes 
 
 intents = discord.Intents.default()
 intents.message_content = True
@@ -78,29 +79,29 @@ async def on_raw_reaction_remove(payload):
     #removal of roles
     await member.remove_roles(to_remove)
 
-def command_cutter(text):
-    return text.strip()
-   
-def is_null_or_whitespace(s: str | None) -> bool:
-    return not s or not s.strip()
 
 @bayleaf.command()
 async def echo(ctx, *, text:str):
-    await ctx.send(command_cutter(text))
+    await ctx.send(config.command_cutter(text))
     
 @bayleaf.command()
 async def shout(ctx, *, text:str):
-    formatted = command_cutter(text).upper()
+    formatted = config.command_cutter(text).upper()
     await ctx.send(f"‼️🗣️ {formatted} 🗣️‼️")
 
 #@bayleaf.command()
 #async def keep()
 
+#@bayleaf.command()
+#async def recipe(ctx, *, text: str = None):
+#    dict_result, corrected = recipes.get_recipe_json(text)
+#    if (dict_result is None):
+        
 @bayleaf.command() #creates a poll
 async def yesno(ctx, *, text = None):
     
     #the question would be contained in the message content
-    if is_null_or_whitespace(text):
+    if config.is_null_or_whitespace(text):
             await ctx.send("try asking a question next time.")    
             return
 
@@ -115,6 +116,12 @@ async def yesno(ctx, *, text = None):
     msg = await ctx.send(embed=embed)
     await msg.add_reaction("👍")
     await msg.add_reaction("👎")
+
+def command_cutter(text):
+    return text.strip()
+   
+def is_null_or_whitespace(s: str | None) -> bool:
+    return not s or not s.strip()
 
 #@bayleaf.event
 #async def welcome(payload):

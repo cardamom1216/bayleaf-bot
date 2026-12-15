@@ -1,6 +1,6 @@
 from pathlib import Path
 
-PREFIX = "/"
+PREFIX = "?"
 
 # dictionary 
 color_dict = {
@@ -15,5 +15,7 @@ color_dict = {
 # color picker
 color_message_id = 0
 
+
+
 BASE_DIR = Path(__file__).parent
-RECIPE_DIR = BASE_DIR / "data" / "recipes"
+RECIPE_DIR = BASE_DIR / "data" / "recipe"
