@@ -92,10 +92,43 @@ async def shout(ctx, *, text:str):
 #@bayleaf.command()
 #async def keep()
 
-#@bayleaf.command()
-#async def recipe(ctx, *, text: str = None):
-#    dict_result, corrected = recipes.get_recipe_json(text)
-#    if (dict_result is None):
+# @bayleaf.command()
+# async def recipe(ctx, *, text: str = None):
+#     dict_result, item_name, corrected = recipes.get_recipe_json(text)
+#     corrected_msg = ""    
+
+#     normalized_name = item_name.split("_").join
+    
+    
+#     if corrected:
+#         corrected_msg = "Did you mean... "
+#     else:
+#         corrected_msg = "Here's the recipe: "
+    
+#     if(dict_result and item_name is None):
+#         await ctx.send("Couldn't find that one. Try again.")
+    
+#     #lets focus on getting the formatting right and then we can add the images
+#     ## - start w/ 
+    
+#     type = dict_result["type"] #text of type of item ex: minecraft:crafting_shaped
+#     category = dict_result["category"] #category of item
+#     group = dict_result["group"] #group of item
+#     # ^ these three are kinda irrelevance 
+    
+#     key = dict_result["key"] #getting key(s)
+#     pattern = dict_result["pattern"] #pattern (list of multiple strings)
+    
+    
+    
+    # embed = discord.Embed(
+
+    #         title = corrected_msg
+    #         description = f"{}",
+    #         color = discord.Color.blurple(),
+    # )
+    
+    
         
 @bayleaf.command() #creates a poll
 async def yesno(ctx, *, text = None):

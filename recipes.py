@@ -30,23 +30,26 @@ for file in recipe_path.iterdir():
 def get_recipe_json(name):
     
     if not name or not name.strip():
-        return None, False
+        return None, None, False
     
     formatted = name.strip().lower().removeprefix("minecraft:")
     formatted = "_".join(formatted.split())
         
     #final output should be item_name
     autocorrected = False
-    
+    item_names = list(recipes.keys()) 
+       
     if(recipes.get(formatted) is not None):
-        return recipes[formatted], autocorrected
+        return recipes[formatted], formatted, autocorrected
     else:
         match = difflib.get_close_matches(formatted, recipes.keys(), n=1, cutoff = 0.6)
         if not match:
-            return None, autocorrected
+            return None, None, autocorrected
         else:
             autocorrected = True
-            return recipes[match[0]], autocorrected    
+            return recipes[match[0]], match[0], autocorrected    
+
+
 
 if __name__ == "__main__":
     print(len(recipes), "recipes loaded")
